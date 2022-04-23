@@ -1,6 +1,6 @@
 {
   "name": "angular-electron",
-  "version": "10.5.1",
+  "version": "10.5.2",
   "description": "Angular 13 with Electron 18 (Typescript + SASS + Hot Reload)",
   "homepage": "https://github.com/maximegris/angular-electron",
   "author": {
@@ -26,11 +26,11 @@
   "scripts": {
     "postinstall": "electron-builder install-app-deps",
     "ng": "ng",
-    "start": "npm-run-all -p electron:serve ng:serve",
+    "start": "node init && npm-run-all -p electron:serve ng:serve",
     "ng:serve": "ng serve -c web -o",
-    "build": "npm run electron:serve-tsc && ng build --base-href ./",
-    "build:dev": "npm run build -- -c dev",
-    "build:prod": "npm run build -- -c production",
+    "build": "node init && npm run electron:serve-tsc && ng build --base-href ./",
+    "build:dev": "node init && npm run build -- -c dev",
+    "build:prod": "node init && npm run build -- -c production",
     "web:build": "npm run build -- -c web-production",
     "electron": "electron",
     "electron:serve-tsc": "tsc -p tsconfig.serve.json",
