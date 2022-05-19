@@ -26,11 +26,11 @@
   "scripts": {
     "postinstall": "electron-builder install-app-deps",
     "ng": "ng",
-    "start": "npm-run-all -p electron:serve ng:serve",
+    "start": "node init && npm-run-all -p electron:serve ng:serve",
     "ng:serve": "ng serve -c web -o",
-    "build": "npm run electron:serve-tsc && ng build --base-href ./",
-    "build:dev": "npm run build -- -c dev",
-    "build:prod": "npm run build -- -c production",
+    "build": "node init && npm run electron:serve-tsc && ng build --base-href ./",
+    "build:dev": "node init && npm run build -- -c dev",
+    "build:prod": "node init && npm run build -- -c production",
     "web:build": "npm run build -- -c web-production",
     "electron": "electron",
     "electron:serve-tsc": "tsc -p tsconfig.serve.json",
@@ -53,6 +53,9 @@
     "@angular/platform-browser": "13.3.1",
     "@angular/platform-browser-dynamic": "13.3.1",
     "@angular/router": "13.3.1",
+    "file-system": "2.2.2",
+    "fs": "0.0.1-security",
+    "path": "0.12.7",
     "rxjs": "7.5.5",
     "tslib": "^2.1.0",
     "zone.js": "~0.11.5"
@@ -104,5 +107,10 @@
   },
   "browserslist": [
     "chrome 100"
-  ]
+  ],
+  "browser": {
+    "fs": false,
+    "path": false,
+    "os": false
+  }
 }
